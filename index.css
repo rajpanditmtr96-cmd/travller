@@ -2,10 +2,15 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-html,
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
 body {
     background-color: #0f0f0f;
     color: #ffffff;
@@ -13,19 +18,22 @@ body {
     max-width: 100%;
 }
 
-/* Header / Navbar */
+/* ==========================================
+   Header / Navbar
+   ========================================== */
 header {
     display: flex;
     justify-content: space-between;
-    align-items: left;
+    align-items: center;
     padding: 12px 40px;
-    background: black;
-    border-bottom: 1px solid #333;
+    background: #000000;
+    border-bottom: 1px solid #333333;
     position: relative;
     top: 0;
     width: 100%;
-    min-height: 100px;
+    min-height: 96px;
     z-index: 1000;
+    gap: 20px;
 }
 
 .header-brand {
@@ -35,14 +43,9 @@ header {
     min-width: 0;
 }
 
-#mainNav {
-    margin-right: 110px;
-    gap: 24px;
-}
-
 .logo-travller {
-    width: 85px;
-    height: 85px;
+    width: 76px;
+    height: 76px;
     object-fit: cover;
     border-radius: 8px;
     flex-shrink: 0;
@@ -57,9 +60,9 @@ header {
 
 .logo-text {
     font-size: 13.5px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 2px;
-    color: #fff;
+    color: #ffffff;
 }
 
 .iso-badge {
@@ -67,14 +70,39 @@ header {
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 1px;
-    background: #222;
+    background: #222222;
     padding: 4px 10px;
     border-radius: 60px;
     width: fit-content;
-    height: 40px;
+    height: 38px;
     border: 1px solid #d49a13;
+}
+
+.iso-badge .dot {
+    width: 7px;
+    height: 7px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.iso-text {
+    color: #d49a13;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.certified {
+    color: #ffffff;
+}
+
+.logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 10%;
+    object-fit: cover;
 }
 
 .mobile-menu-btn {
@@ -92,29 +120,6 @@ header {
     flex-shrink: 0;
 }
 
-.iso-badge .dot {
-    width: 7px;
-    height: 7px;
-    background-color: #2ecc71;
-    border-radius: 50%;
-}
-
-.iso-text {
-    color: #d49a13;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.certified {
-    color: white;
-}
-
-.logo {
-    width: 33px;
-    height: 33px;
-    border-radius: 10%;
-}
-
 nav {
     display: flex;
     align-items: center;
@@ -124,11 +129,12 @@ nav {
 
 nav a {
     text-decoration: none;
-    color: #ccc;
+    color: #cccccc;
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.5px;
-    transition: color 0.3s;
+    transition: color 0.3s ease;
+    white-space: nowrap;
 }
 
 nav a.active,
@@ -141,21 +147,24 @@ nav a:hover {
     border: none;
     padding: 10px 22px;
     border-radius: 25px;
-    color: #fff;
-    font-weight: bold;
+    color: #ffffff;
+    font-weight: 700;
     font-size: 13px;
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
-    transition: transform 0.2s;
+    transition: transform 0.2s ease;
+    white-space: nowrap;
 }
 
 .book-trip-btn:hover {
     transform: scale(1.05);
 }
 
-/* Sub-header Banner */
+/* ==========================================
+   Sub-header Banner
+   ========================================== */
 .sub-header {
-    background: black;
+    background: #000000;
     border-top: 1.1px solid;
     border-bottom: 1.1px solid;
     border-image: linear-gradient(to right, #ff9933, #ffffff, #138808) 1;
@@ -166,9 +175,10 @@ nav a:hover {
 }
 
 .india-title {
-    font-weight: bold;
+    font-weight: 700;
     background: linear-gradient(90deg, #df4a0a, #f5f5f5, #04611a);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: 1px;
     font-size: 18px;
@@ -191,15 +201,14 @@ nav a:hover {
     margin-top: 6px;
 }
 
-.toy {
-    color: whitesmoke;
-}
-
-
-/* Hero Section */
+/* ==========================================
+   Hero Section
+   ========================================== */
 .hero {
     position: relative;
-    height: calc(100vh - 115px);
+    min-height: 520px;
+    height: calc(100vh - 170px);
+    max-height: 820px;
     background: url('train3.jpg') no-repeat center center/cover;
     display: flex;
     align-items: flex-end;
@@ -209,10 +218,7 @@ nav a:hover {
 .hero::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.2) 70%);
 }
 
@@ -224,7 +230,8 @@ nav a:hover {
 
 .hero-badges {
     display: flex;
-    gap: 15px;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 15px;
     align-items: center;
 }
@@ -234,8 +241,8 @@ nav a:hover {
     padding: 5px 12px;
     border-radius: 20px;
     font-size: 12px;
-    border: 0.3px solid rgb(245, 191, 91);
-    color: white;
+    border: 1px solid rgb(245, 191, 91);
+    color: #ffffff;
 }
 
 .google-rating {
@@ -248,12 +255,13 @@ nav a:hover {
     font-size: 12px;
     border: 1px solid rgb(245, 191, 91);
     color: #d49a13;
-    font-weight: bold;
+    font-weight: 700;
+    flex-wrap: wrap;
 }
 
 .review-count {
     font-size: 11px;
-    color: #ccc;
+    color: #cccccc;
 }
 
 .google-rating i {
@@ -263,99 +271,96 @@ nav a:hover {
 .googl-logo {
     width: 14px;
     height: 14px;
+    border-radius: 2px;
+}
+
+.toy {
+    color: #f5f5f5;
 }
 
 .hero-content h1 {
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 700;
     margin-bottom: 8px;
     letter-spacing: 0.5px;
 }
 
 .hero-content p {
-    color: #ccc;
+    color: #cccccc;
     font-size: 15px;
     margin-bottom: 20px;
 }
 
 .main-book-btn {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     background: linear-gradient(135deg, #f39c12, #e67e22);
     border: none;
     padding: 12px 25px;
     border-radius: 25px;
-    color: #fff;
-    font-weight: bold;
+    color: #ffffff;
+    font-weight: 700;
     font-size: 14px;
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
-    transition: transform 0.2s;
+    transition: transform 0.2s ease;
 }
 
 .main-book-btn:hover {
     transform: scale(1.05);
 }
 
-/* Floating Contact Buttons (Right side) */
-/* Container ko screen par fix karne ke liye */
+/* Floating Contact Buttons */
 .icon-container {
     position: fixed;
     bottom: 20px;
     right: 20px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
     z-index: 1000;
 }
 
-/* Common button styles */
 .icon-btn {
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    font-size: 26px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.call-btn {
+    background-color: #222222;
+    color: #f1c40f;
+    border: 2px solid #f1c40f;
 }
 
 .call-btn:hover {
     transform: scale(1.1);
     background-color: #f1c40f;
-    color: white;
+    color: #111111;
 }
 
-/* 1. Call Button Style (Dark with Yellow Border & Icon) */
-.call-btn {
-    background-color: #222222;
-    /* Dark background */
-    color: #f1c40f;
-    /* Yellow icon color */
-    border: 2px solid #f1c40f;
-    /* Yellow border */
-}
-
-/* 2. WhatsApp Button Style (Green with White Icon) */
 .whatsapp-btn {
     background-color: #25d366;
-    /* WhatsApp green background */
     color: #ffffff;
-    /* White icon */
     border: 2px solid #a3e4d7;
-    /* Light green/white outer ring effect */
 }
 
 .whatsapp-btn:hover {
     transform: scale(1.1);
     background-color: #138808;
-    color: white;
+    color: #ffffff;
 }
 
 /* ===================================================
-   Sequence Ticker / Sliding Banner (Right Slide Effect)
+   Sequence Ticker / Sliding Banner
    =================================================== */
 .sequence-container {
     width: 100%;
@@ -370,33 +375,27 @@ nav a:hover {
 }
 
 .sequence {
-
     display: flex;
     align-items: center;
     gap: 30px;
-    /* Space between icons and texts */
     background-color: #111111;
     color: #ffffff;
     padding: 16px 15px;
-    font-family: Arial, sans-serif;
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0.5px;
     white-space: nowrap;
     flex-shrink: 0;
     will-change: transform;
-    /* Moving and sliding to the right side */
-    animation: slideRight 25s linear infinite;
+    animation: slideRight 28s linear infinite;
 }
 
-/* Pause animation on hover */
 .sequence-container:hover .sequence {
     animation-play-state: paused;
 }
 
 .sequence i {
     color: #f1c40f;
-    /* Yellow / Golden icon color */
     font-size: 18px;
     flex-shrink: 0;
 }
@@ -410,10 +409,9 @@ nav a:hover {
     flex-shrink: 0;
 }
 
-/* Optional: Slide towards the LEFT side (if preferred) */
 @keyframes slideRight {
     0% {
-        transform: translateX(10%);
+        transform: translateX(0);
     }
 
     100% {
@@ -421,14 +419,15 @@ nav a:hover {
     }
 }
 
-
+/* ==========================================
+   Section 2: Categories & About Us
+   ========================================== */
 .section2 {
-    height: 1150px;
+    height: auto;
     width: 100%;
-    background-color: white;
-    color: #fff;
-    padding: 20px;
-    box-sizing: border-box;
+    background-color: #ffffff;
+    color: #111111;
+    padding: 40px 24px 70px;
     position: relative;
     overflow: hidden;
 }
@@ -436,60 +435,41 @@ nav a:hover {
 .box {
     border-top: 2.5px solid #f1c40f;
     border-radius: 10px;
-    height: 200px;
-    width: 85.8%;
-    background-color: white;
-    box-shadow: 0px 0.5px 0.5px 0.5px rgba(243, 224, 116, 0.5);
-    margin: 25px 00px 00px 78px;
-    display: flex;
-    flex-wrap: wrap;
-
-
+    width: 100%;
+    max-width: 1140px;
+    min-height: 190px;
+    height: auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    margin: 0 auto 30px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 12px;
 }
 
-.same {
-    border: 0.1cap solid rgb(250, 248, 248);
-    height: 48px;
-    width: 170px;
-    border-radius: 8px;
-    margin: 12px -4px 00px 17px;
-    background-color: rgb(252, 244, 244);
-    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
+.same,
 .same2 {
-    border: 0.1cap solid rgb(250, 248, 248);
-    height: 48px;
-    width: 170px;
-    border-radius: 8px;
-    margin: 6px -4px 00px 17px;
-    background-color: rgb(252, 244, 244);
-    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    grid-column: span 2;
 }
 
 .same3 {
-    border: 0.1cap solid rgb(250, 248, 248);
+    grid-column: span 5;
+}
 
-    height: 48px;
-    width: 444.9px;
+.same,
+.same2,
+.same3 {
+    border: 1px solid #f1ecec;
+    min-height: 48px;
     border-radius: 8px;
-    margin: 5px -4px 00px 17px;
     background-color: rgb(252, 244, 244);
-    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    padding: 8px 10px;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -497,16 +477,17 @@ nav a:hover {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 6px;
     text-align: center;
     width: 100%;
     height: 100%;
     color: #111111;
     font-weight: 500;
+    font-size: 14px;
     cursor: pointer;
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
-/* Mouse hover animation: moves element up smoothly and turns color to orange */
 .same:hover,
 .same2:hover,
 .same3:hover {
@@ -517,8 +498,7 @@ nav a:hover {
 
 .same:hover .text-new,
 .same2:hover .text-new,
-.same3:hover .text-new,
-.text-new:hover {
+.same3:hover .text-new {
     color: orange;
     transform: scale(1.03);
 }
@@ -532,141 +512,132 @@ nav a:hover {
     display: block;
     position: relative;
     left: 50%;
-    margin-top: 35px;
+    margin: 24px 0 32px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
     will-change: transform;
     animation: carSlideToLeft 10s ease-in-out infinite;
 }
 
-/* Pause car on hover */
 .tata:hover {
     animation-play-state: paused;
     cursor: pointer;
 }
 
-/* Car slides towards the left, stops at center for 4 seconds, then continues moving to the left */
 @keyframes carSlideToLeft {
     0% {
-        /* Starts off-screen on the right side */
         transform: translateX(calc(50vw + 250px));
     }
 
     30% {
-        /* Arrives at exact center (after 3 seconds) */
         transform: translateX(-50%);
     }
 
     70% {
-        /* Stops stationary at the center for exactly 4 seconds (30% to 70% of 10s = 4s) */
         transform: translateX(-50%);
     }
 
     100% {
-        /* Continues moving towards the left side and exits off-screen */
         transform: translateX(calc(-50vw - 250px));
     }
 }
 
+.about-layout {
+    max-width: 1140px;
+    margin: 16px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.about-content {
+    flex: 1.3;
+    min-width: 0;
+}
+
+.about-visual {
+    flex: 0.7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .map {
-    position: absolute;
-    left: 70%;
-    top: 40%;
-    height: 440px;
-    width: 300px;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    object-fit: contain;
 }
 
 .about {
     color: orange;
-    margin: 00px 00px 00px 102px;
     font-size: 20px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .about2 {
-    color: black;
-    margin: 20px 00px 00px 102px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 600;
+    color: #000000;
+    margin-top: 16px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
-.at {
-    color: black;
-    margin: 20px 00px 00px 102px;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 30px;
-
-}
-
+.at,
 .at2 {
-    color: black;
-    margin: 20px 00px 00px 102px;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 30px;
-
+    color: #333333;
+    margin-top: 18px;
+    font-size: 15.5px;
+    line-height: 1.75;
 }
 
 .bt {
-
-
-    border: 0.1cap solid rgb(250, 248, 248);
+    border: 1px solid #f99d33;
     height: 48px;
     width: 170px;
     border-radius: 8px;
-    margin: 30px 00px 00px 102px;
+    margin-top: 28px;
     background-color: orange;
-    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
-    display: flex;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(255, 165, 0, 0.25);
+    display: inline-flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    font-weight: bold;
-
-
-
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    font-weight: 700;
 }
 
-.section3 {
-    height: 1150px;
-    width: 100%;
-    border: 2px solid white;
-    background-color: #f5f5f5
+.bt:hover {
+    transform: translateY(-2px);
+    background-color: #e67e22;
+    box-shadow: 0 8px 18px rgba(255, 165, 0, 0.35);
 }
 
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background-color: #f8f9fa;
-    color: #3a463d;
-}
-
+/* ==========================================
+   Services Section (What We Serve)
+   ========================================== */
 .services-section {
     position: relative;
+    width: 100%;
+    background-color: #f8f9fa;
+    color: #3a463d;
     padding: 70px 20px 90px;
-    max-width: 1200px;
-    height: auto;
-    margin: 0 auto;
     overflow: hidden;
 }
 
-/* Decorative Airplane & Doodle Top Left */
 .bg-plane {
     position: absolute;
     top: 25px;
-    left: 15px;
+    left: max(15px, calc(50% - 585px));
     width: 150px;
     opacity: 0.85;
     pointer-events: none;
 }
 
-/* Header Section */
 .section-header {
     text-align: center;
     margin-bottom: 45px;
@@ -680,7 +651,6 @@ body {
     font-weight: 500;
     color: orange;
     margin-bottom: 6px;
-    font-family: Arial, Helvetica, sans-serif;
 }
 
 .subtitle span {
@@ -691,11 +661,10 @@ body {
 .section-header h2 {
     font-size: 36px;
     font-weight: 700;
-    color: black;
+    color: #000000;
     letter-spacing: -0.5px;
 }
 
-/* Cards Layout */
 .cards-container {
     display: flex;
     justify-content: center;
@@ -703,11 +672,7 @@ body {
     gap: 24px;
     flex-wrap: wrap;
     max-width: 980px;
-    margin: 0 auto 24px;
-}
-
-.cards-container:last-child {
-    margin-bottom: 0;
+    margin: 0 auto;
 }
 
 .tour-card {
@@ -720,7 +685,6 @@ body {
     transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Side Cards vs Center Featured Card */
 .tour-card.side {
     width: 245px;
     height: 330px;
@@ -738,7 +702,6 @@ body {
     transition: transform 0.5s ease;
 }
 
-/* Dark Gradient Overlay for Text Readability */
 .tour-card::after {
     content: "";
     position: absolute;
@@ -750,7 +713,6 @@ body {
     transition: background 0.35s ease;
 }
 
-/* Hover Effects */
 .tour-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
@@ -767,7 +729,6 @@ body {
             rgba(0, 0, 0, 0.6) 100%);
 }
 
-/* Card Titles - Default State */
 .card-title {
     position: absolute;
     bottom: 24px;
@@ -784,11 +745,9 @@ body {
     transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
         bottom 0.4s cubic-bezier(0.25, 1, 0.5, 1),
         left 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-        color 0.3s ease,
         text-shadow 0.3s ease;
 }
 
-/* Center card text positioning as seen in the image (desktop rest position) */
 .tour-card.center .card-title {
     bottom: 100px;
     left: 35px;
@@ -799,7 +758,6 @@ body {
     font-size: 24px;
 }
 
-/* Hover: Push text smoothly to middle center */
 .tour-card:hover .card-title,
 .tour-card.center:hover .card-title {
     bottom: 50%;
@@ -810,44 +768,9 @@ body {
     text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
 }
 
-/* Responsive Design */
-@media (max-width: 992px) {
-
-    .tour-card.side,
-    .tour-card.center {
-        width: 300px;
-        height: 320px;
-    }
-
-    .tour-card.center .card-title {
-        bottom: 24px;
-        left: 50%;
-        transform: translate(-50%, 0);
-        text-align: center;
-        font-size: 22px;
-        width: calc(100% - 40px);
-    }
-}
-
-@media (max-width: 650px) {
-    .section-header h2 {
-        font-size: 28px;
-    }
-
-    .tour-card.side,
-    .tour-card.center {
-        width: 100%;
-        max-width: 360px;
-        height: 280px;
-    }
-
-    .bg-plane {
-        width: 100px;
-        top: 10px;
-        left: 10px;
-    }
-}
-
+/* ========================================================
+   Curated Destinations Slider
+   ======================================================== */
 .services-section2 {
     width: 100%;
     padding: 70px 20px 90px;
@@ -866,6 +789,7 @@ body {
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: rgba(225, 151, 14, 0.9);
+    text-align: center;
 }
 
 .discover {
@@ -891,9 +815,6 @@ body {
     max-width: 750px;
 }
 
-/* ========================================================
-   Curated Destinations Slider & 3-Div Page Animation
-   ======================================================== */
 .destinations-slider-wrapper {
     position: relative;
     max-width: 1120px;
@@ -901,15 +822,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 45px;
+    padding: 0 54px;
 }
 
 .destinations-viewport {
     width: 980px;
-    /* 3 cards * 300px + 2 gaps * 40px = 980px */
+    max-width: 100%;
     overflow: hidden;
-    padding: 20px 6px;
-    /* Room for box-shadow and hover elevation */
+    padding: 20px 0;
+    touch-action: pan-y;
 }
 
 .destinations-track {
@@ -919,9 +840,6 @@ body {
     will-change: transform;
 }
 
-/* ========================================================
-   Destination Cards (Custom Box Shadow on All Divs)
-   ======================================================== */
 .yatra-card {
     width: 300px;
     height: 460px;
@@ -933,14 +851,12 @@ body {
     flex-direction: column;
     flex-shrink: 0;
     position: relative;
-    /* Rich Box Shadow on all Divs */
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(241, 196, 15, 0.12);
     transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
         box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1),
         border-color 0.35s ease;
 }
 
-/* Hover: Lift + Golden Box Shadow Glow */
 .yatra-card:hover {
     transform: translateY(-8px);
     border-color: #f1c40f;
@@ -1054,7 +970,6 @@ body {
     box-shadow: 0 6px 16px rgba(243, 156, 18, 0.5);
 }
 
-/* Slider Controls */
 .slider-arrow {
     position: absolute;
     top: 50%;
@@ -1083,20 +998,19 @@ body {
 }
 
 .slider-arrow.prev-btn {
-    left: -5px;
+    left: 0;
 }
 
 .slider-arrow.next-btn {
-    right: -5px;
+    right: 0;
 }
 
-/* Dots Indicator */
 .slider-dots {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
-    margin-top: 32px;
+    margin-top: 28px;
 }
 
 .slider-dots .dot {
@@ -1105,6 +1019,8 @@ body {
     border-radius: 50%;
     background: #333333;
     cursor: pointer;
+    border: none;
+    padding: 0;
     transition: all 0.35s ease;
 }
 
@@ -1115,46 +1031,18 @@ body {
     box-shadow: 0 0 12px rgba(241, 196, 15, 0.7);
 }
 
-/* Responsive Rules */
-@media (max-width: 1100px) {
-    .destinations-viewport {
-        width: 640px;
-        /* 2 cards */
-    }
-}
-
-@media (max-width: 768px) {
-    .destinations-slider-wrapper {
-        padding: 0 25px;
-    }
-
-    .destinations-viewport {
-        width: 300px;
-        /* 1 card */
-    }
-
-    .slider-arrow {
-        width: 36px;
-        height: 36px;
-        font-size: 13px;
-    }
-
-    .discover {
-        font-size: 26px;
-    }
-}
-
+/* ==========================================
+   Section 4: Google Reviews
+   ========================================== */
 .section4 {
     height: auto;
     width: 100%;
     padding: 60px 20px 80px;
-    border: 2px solid aliceblue;
+    border-top: 2px solid aliceblue;
     background: linear-gradient(180deg, #fdfbf7 0%, #faf5ec 50%, #fdfbf7 100%);
 }
 
-
 .google-logo {
-    position: static;
     flex-shrink: 0;
 }
 
@@ -1169,12 +1057,11 @@ body {
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 1px;
-
 }
 
 .reviews-header h2 {
     font-size: 28px;
-    color: #222;
+    color: #222222;
     margin-top: 8px;
     margin-bottom: 30px;
 }
@@ -1195,19 +1082,17 @@ body {
     position: relative;
 }
 
-/* Company Info Styles */
 .company-info {
     display: flex;
     align-items: center;
     gap: 15px;
     text-align: left;
-
 }
 
 .company-details h3 {
     font-size: 16px;
-    line-height: 1.2;
-    color: #111;
+    line-height: 1.25;
+    color: #111111;
     margin: 0 0 6px 0;
 }
 
@@ -1221,10 +1106,8 @@ body {
     font-weight: 500;
     padding: 3px 8px;
     border-radius: 12px;
-
 }
 
-/* Rating Box Styles */
 .rating-box {
     text-align: center;
 }
@@ -1238,38 +1121,36 @@ body {
 }
 
 .stars {
-    color: #fbbc04;
-    font-size: 16px;
+    color: #f5b400;
+    font-size: 20px;
     letter-spacing: 2px;
-    margin-bottom: 4px;
+    font-weight: 700;
 }
 
-.review-count {
+.review-card .review-count {
     font-size: 12px;
     color: #5f6368;
     margin: 0;
 }
 
-/* Maps Button Styles */
 .maps-btn {
     background-color: #071131;
     color: #ffffff;
     padding: 14px 26px;
     border-radius: 50px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
-    transition: background 0.2s ease;
-    height: 70px;
-
-
+    transition: background-color 0.2s ease;
+    min-height: 66px;
 }
 
 .btn-text {
-    font-size: 18px;
+    font-size: 16px;
+    text-align: left;
 }
 
 .maps-btn:hover {
@@ -1277,7 +1158,7 @@ body {
 }
 
 .map-g-icon {
-    font-weight: bold;
+    font-weight: 700;
     font-size: 20px;
 }
 
@@ -1285,32 +1166,14 @@ body {
     font-size: 14px;
 }
 
-/* Responsive Design for smaller screens */
-@media (max-width: 768px) {
-    .review-card {
-        flex-direction: column;
-        text-align: center;
-        gap: 25px;
-    }
-
-    .company-info {
-        justify-content: center;
-        text-align: left;
-    }
-
-
-
-}
-
 .reviewss-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
-    margin-top: 0;
 }
 
 .rreview-card {
-    background-color: white;
+    background-color: #ffffff;
     border-radius: 14px;
     padding: 24px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
@@ -1318,11 +1181,9 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
-
+    text-align: left;
 }
 
-/* Header */
 .review-header {
     display: flex;
     align-items: flex-start;
@@ -1360,7 +1221,7 @@ body {
 
 .reviewer-name {
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 700;
     color: #111827;
     line-height: 1.3;
 }
@@ -1379,12 +1240,12 @@ body {
     font-weight: 800;
     background: conic-gradient(#4285f4 0deg 90deg, #34a853 90deg 180deg, #fbbc05 180deg 270deg, #ea4335 270deg 360deg);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1;
     flex-shrink: 0;
 }
 
-/* Stars & Trip Pill */
 .rating-row {
     display: flex;
     align-items: center;
@@ -1392,13 +1253,6 @@ body {
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 16px;
-}
-
-.stars {
-    color: #f5b400;
-    font-size: 22px;
-    letter-spacing: 2px;
-    font-weight: bold;
 }
 
 .trip-badge {
@@ -1413,13 +1267,11 @@ body {
     gap: 5px;
 }
 
-/* Review Text */
 .review-text {
     font-size: 14.5px;
     line-height: 1.65;
     color: #4b5563;
     margin-bottom: 22px;
-    font-family: Arial, Helvetica, sans-serif;
 }
 
 .review-text strong {
@@ -1427,7 +1279,6 @@ body {
     font-weight: 700;
 }
 
-/* Footer */
 .review-footer {
     display: flex;
     align-items: center;
@@ -1456,13 +1307,6 @@ body {
     justify-content: center;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .reviewss-container {
-        grid-template-columns: 1fr;
-    }
-}
-
 .ex-text {
     color: orange;
 }
@@ -1483,11 +1327,13 @@ body {
     border-radius: 100px;
     background-color: orange;
     border: 2px solid orange;
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    color: white;
-    font-weight: bold;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -1504,11 +1350,12 @@ body {
     border-radius: 100px;
     background-color: rgb(1, 1, 60);
     border: 2px solid rgb(1, 1, 60);
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    color: white;
-    font-weight: bold;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
     cursor: pointer;
     transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
@@ -1530,13 +1377,9 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
 }
 
 .valvo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     margin: 0 auto 8px;
     color: #e99b0a;
     font-size: 18px;
@@ -1546,9 +1389,6 @@ body {
 }
 
 .volo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     margin: 0 auto 40px;
     color: #111827;
     font-size: 36px;
@@ -1557,7 +1397,6 @@ body {
     letter-spacing: -0.5px;
 }
 
-/* Cards Container (Flexbox) */
 .ultimate-cards-container {
     display: flex;
     justify-content: center;
@@ -1569,17 +1408,15 @@ body {
     margin: 0 auto;
 }
 
-/* Same Card Size (Div Size) */
 .ultimate-card {
     width: 360px;
-    height: 400px;
+    min-height: 390px;
     background: #ffffff;
     border-radius: 16px;
     padding: 14px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
     transition: transform 0.35s ease, box-shadow 0.35s ease;
     cursor: pointer;
     border: 1px solid #f0f0f0;
@@ -1590,7 +1427,6 @@ body {
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Same Image Box Size */
 .ultimate-img-box {
     position: relative;
     width: 100%;
@@ -1612,7 +1448,6 @@ body {
     transform: scale(1.06);
 }
 
-/* Location Badge Top-Left */
 .ultimate-badge {
     position: absolute;
     top: 12px;
@@ -1639,7 +1474,6 @@ body {
     letter-spacing: 0.6px;
 }
 
-/* Route Strip (Bottom Overlay) */
 .ultimate-route {
     position: absolute;
     bottom: 0;
@@ -1647,19 +1481,17 @@ body {
     right: 0;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 70%, rgba(0, 0, 0, 0.2) 100%);
     backdrop-filter: blur(2px);
-    padding: 9px 12px;
+    padding: 9px 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
     color: #ffffff;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     z-index: 2;
 }
 
@@ -1669,7 +1501,6 @@ body {
     opacity: 0.85;
 }
 
-/* Card Content Area */
 .ultimate-content {
     padding: 14px 4px 6px;
     display: flex;
@@ -1702,36 +1533,6 @@ body {
     font-weight: 700;
     line-height: 1.4;
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-}
-
-/* Responsive Viewports */
-@media (max-width: 1150px) {
-    .ultimate-cards-container {
-        gap: 20px;
-    }
-
-    .ultimate-card {
-        width: 320px;
-        height: 395px;
-    }
-}
-
-@media (max-width: 768px) {
-    .ultimate {
-        padding: 45px 15px 65px;
-    }
-
-    .volo {
-        font-size: 28px;
-        margin-bottom: 25px;
-    }
-
-    .ultimate-card {
-        width: 100%;
-        max-width: 360px;
-        height: 400px;
-    }
 }
 
 /* ==========================================
@@ -1757,10 +1558,9 @@ body {
     margin: 0 auto;
 }
 
-/* Left Content Area */
 .facility-left {
     flex: 1.1;
-    padding: 75px 80px 75px 80px;
+    padding: 75px 80px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1775,7 +1575,6 @@ body {
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 14px;
-    font-family: 'Poppins', sans-serif;
 }
 
 .facility-subtitle span {
@@ -1788,23 +1587,19 @@ body {
     color: #1a202c;
     margin-bottom: 22px;
     line-height: 1.25;
-    font-family: 'Poppins', sans-serif;
     letter-spacing: -0.5px;
     transition: opacity 0.3s ease;
 }
 
 .facility-desc {
-    font-size: 12px;
+    font-size: 14.5px;
     line-height: 1.75;
     color: #4b5563;
     margin-bottom: 35px;
-
     max-width: 520px;
-    font-family: 'Poppins', sans-serif;
     transition: opacity 0.3s ease;
 }
 
-/* Features Grid (2 Columns) */
 .facility-features {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1821,7 +1616,6 @@ body {
     font-size: 14.5px;
     font-weight: 600;
     color: #2d3748;
-    font-family: 'Poppins', sans-serif;
 }
 
 .facility-bullet {
@@ -1832,7 +1626,6 @@ body {
     flex-shrink: 0;
 }
 
-/* Pagination (← 1 / 2 →) */
 .facility-pagination {
     display: inline-flex;
     align-items: center;
@@ -1867,7 +1660,6 @@ body {
     font-size: 22px;
     font-weight: 700;
     color: #e99b0a;
-    font-family: 'Poppins', sans-serif;
     user-select: none;
 }
 
@@ -1877,11 +1669,10 @@ body {
     font-size: 19px;
 }
 
-/* Right Visuals Area */
 .facility-right {
     flex: 1.1;
     position: relative;
-    min-height: 620px;
+    min-height: 520px;
     display: flex;
     align-items: stretch;
     justify-content: flex-end;
@@ -1890,8 +1681,7 @@ body {
 .facility-main-img-box {
     width: 100%;
     height: 100%;
-
-    object-fit: cover;
+    overflow: hidden;
 }
 
 .facility-main-img {
@@ -1901,7 +1691,6 @@ body {
     display: block;
 }
 
-/* Floating Card with 2 Thumbnails */
 .facility-floating-card {
     position: absolute;
     left: -85px;
@@ -1938,71 +1727,6 @@ body {
     transform: scale(1.08);
 }
 
-/* Responsive Viewports */
-@media (max-width: 1200px) {
-    .facility-left {
-        padding: 60px 40px 60px 50px;
-    }
-
-    .facility-floating-card {
-        left: -65px;
-        width: 170px;
-        padding: 10px;
-        gap: 10px;
-    }
-
-    .facility-thumb-box {
-        height: 100px;
-    }
-}
-
-@media (max-width: 992px) {
-    .facility-container {
-        flex-direction: column;
-    }
-
-    .facility-left {
-        padding: 50px 25px 40px;
-    }
-
-    .facility-title {
-        font-size: 30px;
-    }
-
-    .facility-right {
-        min-height: 420px;
-    }
-
-    .facility-floating-card {
-        left: auto;
-        right: 30px;
-        top: -45px;
-        transform: none;
-        width: 160px;
-        padding: 10px;
-    }
-
-    .facility-thumb-box {
-        height: 95px;
-    }
-}
-
-@media (max-width: 600px) {
-    .facility-features {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .facility-floating-card {
-        display: none;
-        /* Hide floating card on small mobile screens to prevent overflow */
-    }
-
-    .facility-title {
-        font-size: 26px;
-    }
-}
-
 /* ==========================================
    Adventure Activities Interactive Section
    ========================================== */
@@ -2010,7 +1734,6 @@ body {
     width: 100%;
     background-color: #ffffff;
     padding: 85px 24px 95px;
-    box-sizing: border-box;
     position: relative;
     overflow: hidden;
     border-top: 1px solid #f1f1f1;
@@ -2025,7 +1748,6 @@ body {
     gap: 45px;
 }
 
-/* Left: 2x3 Grid Cards */
 .adventure-grid {
     display: grid;
     grid-template-columns: repeat(2, 175px);
@@ -2048,7 +1770,6 @@ body {
     color: #1f2937;
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     outline: none;
-    box-sizing: border-box;
 }
 
 .adventure-card:hover:not(.active) {
@@ -2074,10 +1795,8 @@ body {
     font-size: 15px;
     font-weight: 600;
     color: inherit;
-    font-family: 'Poppins', sans-serif;
 }
 
-/* Middle: Dynamic Details */
 .adventure-details {
     flex: 1.1;
     max-width: 440px;
@@ -2096,7 +1815,6 @@ body {
     font-weight: 600;
     letter-spacing: 0.3px;
     margin-bottom: 18px;
-    font-family: 'Poppins', sans-serif;
     box-shadow: 0 4px 12px rgba(249, 157, 51, 0.25);
     transition: opacity 0.25s ease;
 }
@@ -2107,17 +1825,15 @@ body {
     color: #111827;
     line-height: 1.3;
     margin-bottom: 16px;
-    font-family: 'Poppins', sans-serif;
     letter-spacing: -0.4px;
     transition: opacity 0.25s ease;
 }
 
 .adventure-desc {
-    font-size: 14px;
+    font-size: 14.5px;
     line-height: 1.75;
     color: #6b7280;
     margin-bottom: 26px;
-    font-family: 'Poppins', sans-serif;
     transition: opacity 0.25s ease;
 }
 
@@ -2135,7 +1851,6 @@ body {
     font-size: 14px;
     font-weight: 600;
     color: #1f2937;
-    font-family: 'Poppins', sans-serif;
 }
 
 .adventure-dot {
@@ -2146,7 +1861,6 @@ body {
     flex-shrink: 0;
 }
 
-/* Right: 2 Stacked Photos */
 .adventure-gallery {
     width: 290px;
     flex-shrink: 0;
@@ -2158,7 +1872,7 @@ body {
 .adventure-photo-box {
     width: 100%;
     height: 165px;
-
+    border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
     background-color: #f3f4f6;
@@ -2170,263 +1884,6 @@ body {
     object-fit: cover;
     display: block;
     transition: opacity 0.3s ease, transform 0.4s ease;
-}
-
-.adventure-photo-box:hover .adventure-photo {
-    transform: scale(1.05);
-}
-
-/* Responsive Design */
-@media (max-width: 1150px) {
-    .adventure-container {
-        gap: 30px;
-    }
-
-    .adventure-grid {
-        grid-template-columns: repeat(2, 150px);
-    }
-
-    .adventure-card {
-        width: 150px;
-        height: 125px;
-    }
-
-    .adventure-title {
-        font-size: 26px;
-    }
-
-    .adventure-gallery {
-        width: 250px;
-    }
-
-    .adventure-photo-box {
-        height: 145px;
-    }
-}
-
-@media (max-width: 992px) {
-    .adventure-container {
-        flex-direction: column;
-        text-align: center;
-        gap: 45px;
-    }
-
-    .adventure-details {
-        max-width: 580px;
-        align-items: center;
-    }
-
-    .adventure-bullets {
-        justify-content: center;
-    }
-
-    .adventure-gallery {
-        width: 100%;
-        max-width: 580px;
-        flex-direction: row;
-        gap: 16px;
-    }
-
-    .adventure-photo-box {
-        height: 180px;
-        flex: 1;
-    }
-}
-
-@media (max-width: 600px) {
-    .adventure-grid {
-        grid-template-columns: repeat(2, 1fr);
-        width: 100%;
-        max-width: 340px;
-    }
-
-    .adventure-card {
-        width: 100%;
-        height: 115px;
-    }
-
-    .adventure-gallery {
-        flex-direction: column;
-    }
-
-    .adventure-photo-box {
-        height: 160px;
-        width: 100%;
-    }
-
-    .adventure-title {
-        font-size: 22px;
-    }
-}
-
-/* ==========================================
-   Adventure Activities Interactive Section
-   ========================================== */
-.adventure-section {
-    width: 100%;
-    background-color: #ffffff;
-    padding: 85px 24px 95px;
-    box-sizing: border-box;
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid #f1f1f1;
-}
-
-.adventure-container {
-    max-width: 1300px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 45px;
-}
-
-/* Left: 2x3 Grid Cards */
-.adventure-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 175px);
-    gap: 16px;
-    flex-shrink: 0;
-}
-
-.adventure-card {
-    width: 175px;
-    height: 135px;
-    background-color: #edf7ee;
-    border: none;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    cursor: pointer;
-    color: #1f2937;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    outline: none;
-    box-sizing: border-box;
-}
-
-.adventure-card:hover:not(.active) {
-    background-color: #e2f1e4;
-    transform: translateY(-3px);
-}
-
-.adventure-card.active {
-    background-color: #f99d33;
-    color: #ffffff;
-    box-shadow: 0 8px 22px rgba(249, 157, 51, 0.35);
-    transform: translateY(-2px);
-}
-
-.adventure-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-}
-
-.adventure-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: inherit;
-    font-family: 'Poppins', sans-serif;
-}
-
-/* Middle: Dynamic Details */
-.adventure-details {
-    flex: 1.1;
-    max-width: 440px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.adventure-badge {
-    display: inline-block;
-    background-color: #f99d33;
-    color: #ffffff;
-    padding: 6px 20px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    margin-bottom: 18px;
-    font-family: 'Poppins', sans-serif;
-    box-shadow: 0 4px 12px rgba(249, 157, 51, 0.25);
-    transition: opacity 0.25s ease;
-}
-
-.adventure-title {
-    font-size: 30px;
-    font-weight: 700;
-    color: #111827;
-    line-height: 1.3;
-    margin-bottom: 16px;
-    font-family: 'Poppins', sans-serif;
-    letter-spacing: -0.4px;
-    transition: opacity 0.25s ease;
-}
-
-.adventure-desc {
-    font-size: 14px;
-    line-height: 1.75;
-    color: #6b7280;
-    margin-bottom: 26px;
-    font-family: 'Poppins', sans-serif;
-    transition: opacity 0.25s ease;
-}
-
-.adventure-bullets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 22px;
-    transition: opacity 0.25s ease;
-}
-
-.adventure-bullet-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #1f2937;
-    font-family: 'Poppins', sans-serif;
-}
-
-.adventure-dot {
-    width: 7.5px;
-    height: 7.5px;
-    border-radius: 50%;
-    background-color: #f99d33;
-    flex-shrink: 0;
-}
-
-/* Right: 2 Stacked Photos */
-.adventure-gallery {
-    width: 290px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.adventure-photo-box {
-    width: 100%;
-    height: 165px;
-
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
-    background-color: #f3f4f6;
-}
-
-.adventure-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: opacity 0.3s ease, transform 0.4s ease;
-
 }
 
 .adventure-photo-box:hover .adventure-photo {
@@ -2444,7 +1901,6 @@ body {
     position: relative;
 }
 
-/* Top Gallery Strip overlapping white page & dark green footer */
 .footer-gallery-wrapper {
     width: 100%;
     overflow: hidden;
@@ -2504,7 +1960,6 @@ body {
     }
 }
 
-/* Main Footer Columns */
 .footer-main {
     background-color: #12231c;
     padding: 36px 28px 54px;
@@ -2530,6 +1985,8 @@ body {
 .footer-logo {
     width: 80px;
     height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
 }
 
 .footer-brand-name {
@@ -2587,6 +2044,8 @@ body {
     font-size: 14px;
     line-height: 1.55;
     transition: color 0.25s ease;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 a.footer-contact-item:hover {
@@ -2638,39 +2097,168 @@ a.footer-contact-item:hover {
     transform: translateY(-2px);
 }
 
-@media (max-width: 1024px) {
-    .footer-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 32px;
-    }
-
-    .footer-brand {
-        align-items: flex-start;
-        text-align: left;
-    }
+/* ==========================================
+   Booking / Trip Inquiry Modal
+   ========================================== */
+.booking-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
 }
 
-@media (max-width: 640px) {
-    .footer-gallery-item {
-        width: 195px;
-        height: 140px;
-    }
+.booking-modal.open {
+    display: flex;
+}
 
-    .footer-container {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
+.booking-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.booking-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #141414;
+    color: #ffffff;
+    border: 1.5px solid #d49a13;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+}
+
+.booking-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #242424;
+    border: 1px solid #444444;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.booking-modal-close:hover {
+    background: #d49a13;
+    color: #111111;
+}
+
+.booking-modal-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #f1c40f;
+    margin-bottom: 6px;
+}
+
+.booking-modal-dialog h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.booking-modal-subtitle {
+    font-size: 13.5px;
+    color: #b5b5b5;
+    margin-bottom: 20px;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.booking-field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e5e5e5;
+}
+
+.booking-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+    background: #1e1e1e;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.booking-field input:focus {
+    border-color: #f39c12;
+}
+
+.booking-field-row {
+    display: flex;
+    gap: 12px;
+}
+
+.booking-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.booking-submit-btn {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.booking-call-link {
+    background: #222222;
+    color: #f1c40f;
+    border: 1px solid #d49a13;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 /* ==========================================
-   Global Portable Responsive Rules (Laptop, Tablet & Mobile)
-   Prevents horizontal overflow & content clipping on all devices
+   Responsive Breakpoints (Laptop, Tablet & Mobile)
    ========================================== */
-.footer-contact-item {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-}
-
 @media (max-width: 1200px) {
     header {
         padding: 12px 24px;
@@ -2680,44 +2268,60 @@ a.footer-contact-item:hover {
         gap: 16px;
     }
 
-    .section2 {
-        height: auto;
-        padding: 30px 24px 55px;
+    .facility-left {
+        padding: 60px 40px 60px 50px;
     }
 
-    .box {
-        width: 100%;
-        max-width: 1060px;
-        height: auto;
-        margin: 15px auto 25px;
-        padding: 16px;
-        gap: 12px;
-        justify-content: center;
+    .facility-floating-card {
+        left: -65px;
+        width: 170px;
+        padding: 10px;
+        gap: 10px;
     }
 
-    .same,
-    .same2,
-    .same3 {
-        margin: 0;
-        width: calc(25% - 12px);
-        min-width: 160px;
+    .facility-thumb-box {
+        height: 100px;
+    }
+}
+
+@media (max-width: 1150px) {
+    .ultimate-cards-container {
+        gap: 20px;
     }
 
-    .map {
-        left: auto;
-        right: 30px;
-        top: 390px;
-        width: 260px;
-        height: auto;
+    .ultimate-card {
+        width: 320px;
     }
 
-    .about,
-    .about2,
-    .at,
-    .at2,
-    .bt {
-        margin-left: 30px;
-        max-width: calc(100% - 330px);
+    .adventure-container {
+        gap: 30px;
+    }
+
+    .adventure-grid {
+        grid-template-columns: repeat(2, 150px);
+    }
+
+    .adventure-card {
+        width: 150px;
+        height: 125px;
+    }
+
+    .adventure-title {
+        font-size: 26px;
+    }
+
+    .adventure-gallery {
+        width: 250px;
+    }
+
+    .adventure-photo-box {
+        height: 145px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .destinations-viewport {
+        width: 640px;
     }
 }
 
@@ -2725,7 +2329,7 @@ a.footer-contact-item:hover {
     header {
         flex-wrap: wrap;
         padding: 12px 20px;
-        min-height: 84px;
+        min-height: 80px;
     }
 
     .logo-travller {
@@ -2744,7 +2348,7 @@ a.footer-contact-item:hover {
         align-items: flex-start;
         gap: 14px;
         padding: 18px 8px 10px;
-        margin-top: 12px;
+        margin-top: 8px;
         border-top: 1px solid #2b2b2b;
         background: #000000;
     }
@@ -2759,34 +2363,116 @@ a.footer-contact-item:hover {
         padding: 12px 20px;
     }
 
-    .map {
-        position: static;
-        display: block;
-        margin: 24px auto;
+    .box {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .same,
+    .same2,
+    .same3 {
+        grid-column: span 1;
+    }
+
+    .about-layout {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .about-visual {
         width: 100%;
-        max-width: 300px;
-        height: auto;
     }
 
-    .about,
-    .about2,
-    .at,
-    .at2,
-    .bt {
-        margin-left: 0;
-        max-width: 100%;
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
     }
 
-    .at br,
-    .at2 br,
-    .about2 br,
-    .facility-desc br,
-    .adventure-desc br {
-        display: none;
+    .footer-brand {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+@media (max-width: 992px) {
+
+    .tour-card.side,
+    .tour-card.center {
+        width: 300px;
+        height: 320px;
+    }
+
+    .tour-card.center .card-title {
+        bottom: 24px;
+        left: 50%;
+        transform: translate(-50%, 0);
+        text-align: center;
+        font-size: 22px;
+        width: calc(100% - 40px);
     }
 
     .facility-section {
         min-height: auto;
+    }
+
+    .facility-container {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .facility-left {
+        padding: 50px 25px 40px;
+    }
+
+    .facility-title {
+        font-size: 30px;
+    }
+
+    .facility-right {
+        min-height: 360px;
+    }
+
+    .facility-main-img-box {
+        min-height: 360px;
+    }
+
+    .facility-floating-card {
+        left: auto;
+        right: 24px;
+        top: -36px;
+        transform: none;
+        width: 160px;
+        padding: 10px;
+    }
+
+    .facility-thumb-box {
+        height: 95px;
+    }
+
+    .adventure-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .adventure-details {
+        max-width: 580px;
+        align-items: center;
+    }
+
+    .adventure-bullets {
+        justify-content: center;
+    }
+
+    .adventure-gallery {
+        width: 100%;
+        max-width: 580px;
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .adventure-photo-box {
+        height: 180px;
+        flex: 1;
     }
 }
 
@@ -2814,7 +2500,7 @@ a.footer-contact-item:hover {
 
     .sub-header {
         padding: 10px 14px;
-        height: auto;
+        min-height: auto;
     }
 
     .india-title,
@@ -2828,12 +2514,11 @@ a.footer-contact-item:hover {
 
     .hero {
         height: auto;
-        min-height: 70vh;
-        padding: 36px 18px;
+        min-height: 62vh;
+        padding: 36px 18px 80px;
     }
 
     .hero-badges {
-        flex-wrap: wrap;
         gap: 8px;
     }
 
@@ -2853,12 +2538,17 @@ a.footer-contact-item:hover {
         font-size: 20px;
     }
 
-    .same,
-    .same2,
-    .same3 {
-        width: calc(50% - 8px);
-        min-width: 0;
-        height: 44px;
+    .section2 {
+        padding: 28px 16px 50px;
+    }
+
+    .box {
+        padding: 14px;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .text-new {
         font-size: 13px;
     }
 
@@ -2873,18 +2563,11 @@ a.footer-contact-item:hover {
 
     .about2 {
         font-size: 24px;
-        line-height: 1.3;
     }
 
     .at,
     .at2 {
-        font-size: 14px;
-        line-height: 1.65;
-    }
-
-    .bt {
-        width: 160px;
-        margin-top: 22px;
+        font-size: 14.5px;
     }
 
     .services-section {
@@ -2895,9 +2578,22 @@ a.footer-contact-item:hover {
         padding: 50px 14px 65px;
     }
 
+    .destinations-slider-wrapper {
+        padding: 0 38px;
+    }
+
     .destinations-viewport {
-        width: 100%;
-        max-width: 312px;
+        width: 300px;
+    }
+
+    .slider-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+    }
+
+    .discover {
+        font-size: 26px;
     }
 
     .section4 {
@@ -2905,12 +2601,19 @@ a.footer-contact-item:hover {
     }
 
     .review-card {
+        flex-direction: column;
+        text-align: center;
         padding: 22px 18px;
         gap: 18px;
     }
 
+    .company-info {
+        justify-content: center;
+        text-align: left;
+    }
+
     .maps-btn {
-        height: auto;
+        min-height: auto;
         padding: 12px 20px;
         width: 100%;
         justify-content: center;
@@ -2918,6 +2621,11 @@ a.footer-contact-item:hover {
 
     .btn-text {
         font-size: 15px;
+        text-align: center;
+    }
+
+    .reviewss-container {
+        grid-template-columns: 1fr;
     }
 
     .read,
@@ -2927,6 +2635,106 @@ a.footer-contact-item:hover {
         max-width: 340px;
         font-size: 14px;
         padding: 0 18px;
+    }
+
+    .ultimate {
+        padding: 45px 15px 65px;
+    }
+
+    .volo {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .ultimate-card {
+        width: 100%;
+        max-width: 360px;
+        min-height: 380px;
+    }
+
+    .footer-main {
+        padding: 32px 20px 84px;
+    }
+}
+
+@media (max-width: 650px) {
+    .section-header h2 {
+        font-size: 28px;
+    }
+
+    .tour-card.side,
+    .tour-card.center {
+        width: 100%;
+        max-width: 360px;
+        height: 280px;
+    }
+
+    .bg-plane {
+        width: 100px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .footer-gallery-item {
+        width: 195px;
+        height: 140px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-address br {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .facility-features {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .facility-floating-card {
+        display: none;
+    }
+
+    .facility-title {
+        font-size: 26px;
+    }
+
+    .adventure-section {
+        padding: 55px 14px 65px;
+    }
+
+    .adventure-grid {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        max-width: 340px;
+        gap: 10px;
+    }
+
+    .adventure-card {
+        width: 100%;
+        height: 115px;
+    }
+
+    .adventure-gallery {
+        flex-direction: column;
+    }
+
+    .adventure-photo-box {
+        height: 165px;
+        width: 100%;
+    }
+
+    .adventure-title {
+        font-size: 22px;
+    }
+
+    .booking-field-row {
+        flex-direction: column;
     }
 }
 
@@ -2940,18 +2748,12 @@ a.footer-contact-item:hover {
         height: 52px;
     }
 
-    .same,
-    .same2,
-    .same3 {
-        width: 100%;
-    }
-
     .destinations-slider-wrapper {
-        padding: 0 18px;
+        padding: 0 32px;
     }
 
     .destinations-viewport {
-        max-width: 280px;
+        width: 268px;
     }
 
     .yatra-card {
@@ -2959,12 +2761,22 @@ a.footer-contact-item:hover {
         height: auto;
         min-height: 430px;
     }
+}
 
-    .adventure-section {
-        padding: 55px 14px 65px;
+@media (max-width: 380px) {
+    .box {
+        grid-template-columns: 1fr;
     }
 
-    .adventure-grid {
-        gap: 10px;
+    .destinations-slider-wrapper {
+        padding: 0 28px;
+    }
+
+    .destinations-viewport {
+        width: 246px;
+    }
+
+    .yatra-card {
+        width: 246px;
     }
 }
