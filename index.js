@@ -1,12 +1,22 @@
-
-
 document.addEventListener('DOMContentLoaded', () => {
     // 0. Mobile Navigation Menu Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mainNav = document.getElementById('mainNav');
 
+    function closeMobileNav() {
+        if (mainNav && mainNav.classList.contains('open')) {
+            mainNav.classList.remove('open');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-bars';
+            }
+        }
+    }
+
     if (mobileMenuBtn && mainNav) {
-        mobileMenuBtn.addEventListener('click', () => {
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const isOpen = mainNav.classList.toggle('open');
             mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
             const icon = mobileMenuBtn.querySelector('i');
@@ -14,27 +24,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
             }
         });
+
+        document.addEventListener('click', (e) => {
+            if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                closeMobileNav();
+            }
+        });
     }
 
-    // 1. Navigation Active Link Toggle
+    // 1. Navigation Active Link Toggle & Smooth Scroll
     const navLinks = document.querySelectorAll('nav a');
     navLinks.forEach(link => {
         link.addEventListener('click', function (e) {
-            if (this.getAttribute('href') === '#') {
+            const href = this.getAttribute('href');
+            if (href === '#') {
                 e.preventDefault();
             }
             navLinks.forEach(item => item.classList.remove('active'));
             this.classList.add('active');
-
-            // Close mobile drawer after selecting a link
-            if (mainNav && mainNav.classList.contains('open')) {
-                mainNav.classList.remove('open');
-                if (mobileMenuBtn) {
-                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                    const icon = mobileMenuBtn.querySelector('i');
-                    if (icon) icon.className = 'fa-solid fa-bars';
-                }
-            }
+            closeMobileNav();
         });
     });
 
@@ -43,32 +51,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const originalSequence = document.querySelector('.sequence');
 
     if (container && originalSequence) {
-        // Ensure seamless looping by ensuring at least 2 sequence blocks exist
         if (container.querySelectorAll('.sequence').length < 2) {
             const clone = originalSequence.cloneNode(true);
             clone.setAttribute('aria-hidden', 'true');
             container.appendChild(clone);
         }
 
-        // Pause animation when user hovers or taps on mobile
-        container.addEventListener('mouseenter', () => {
+        const setTickerState = (state) => {
             container.querySelectorAll('.sequence').forEach(seq => {
-                seq.style.animationPlayState = 'paused';
+                seq.style.animationPlayState = state;
             });
-        });
+        };
 
-        container.addEventListener('mouseleave', () => {
-            container.querySelectorAll('.sequence').forEach(seq => {
-                seq.style.animationPlayState = 'running';
-            });
-        });
+        container.addEventListener('mouseenter', () => setTickerState('paused'));
+        container.addEventListener('mouseleave', () => setTickerState('running'));
+        container.addEventListener('touchstart', () => setTickerState('paused'), { passive: true });
+        container.addEventListener('touchend', () => setTickerState('running'), { passive: true });
     }
 
-    // 3. Curated Destinations Slider (3 Divs Slide Left, Next 3 Take Same Position)
+    // 3. Curated Destinations Slider (Dynamic Pagination + Touch Swipe)
     const destTrack = document.getElementById('destinationsTrack');
+    const destViewport = document.querySelector('.destinations-viewport');
     const prevDestBtn = document.getElementById('prevDestBtn');
     const nextDestBtn = document.getElementById('nextDestBtn');
-    const destDots = document.querySelectorAll('#destSliderDots .dot');
+    const destDotsContainer = document.getElementById('destSliderDots');
     const destWrapper = document.querySelector('.destinations-slider-wrapper');
 
     if (destTrack) {
@@ -87,6 +93,27 @@ document.addEventListener('DOMContentLoaded', () => {
             return Math.max(1, Math.ceil(cards.length / perPage));
         }
 
+        function renderDots(totalPages) {
+            if (!destDotsContainer) return;
+            const existingDots = destDotsContainer.querySelectorAll('.dot');
+            if (existingDots.length === totalPages) return;
+
+            destDotsContainer.innerHTML = '';
+            for (let i = 0; i < totalPages; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'dot' + (i === currentSlidePage ? ' active' : '');
+                dot.setAttribute('data-page', String(i));
+                dot.setAttribute('aria-label', `Destination page ${i + 1}`);
+                dot.addEventListener('click', () => {
+                    currentSlidePage = i;
+                    updateDestSlider();
+                    resetAutoSlide();
+                });
+                destDotsContainer.appendChild(dot);
+            }
+        }
+
         function updateDestSlider() {
             const cards = destTrack.querySelectorAll('.yatra-card');
             if (cards.length === 0) return;
@@ -98,16 +125,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentSlidePage = 0;
             }
 
+            renderDots(totalPages);
+
             const targetIndex = Math.min(currentSlidePage * perPage, cards.length - 1);
             const targetCard = cards[targetIndex];
             const offset = targetCard.offsetLeft - cards[0].offsetLeft;
 
             destTrack.style.transform = `translateX(-${offset}px)`;
 
-            // Update active dot
-            destDots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentSlidePage);
-            });
+            if (destDotsContainer) {
+                destDotsContainer.querySelectorAll('.dot').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlidePage);
+                });
+            }
         }
 
         function nextSlide() {
@@ -136,18 +166,29 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        destDots.forEach(dot => {
-            dot.addEventListener('click', function () {
-                const pageIndex = parseInt(this.getAttribute('data-page'), 10);
-                if (!isNaN(pageIndex)) {
-                    currentSlidePage = pageIndex;
-                    updateDestSlider();
+        // Mobile touch swipe support
+        if (destViewport) {
+            let touchStartX = 0;
+            destViewport.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            destViewport.addEventListener('touchend', (e) => {
+                const touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 45) {
+                    if (diff > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
                     resetAutoSlide();
                 }
-            });
-        });
+            }, { passive: true });
+        }
 
         function startAutoSlide() {
+            if (autoSlideTimer) clearInterval(autoSlideTimer);
             autoSlideTimer = setInterval(nextSlide, 5000);
         }
 
@@ -170,21 +211,11 @@ document.addEventListener('DOMContentLoaded', () => {
             updateDestSlider();
         });
 
-        // Initialize Slider
         updateDestSlider();
         startAutoSlide();
     }
 
-    // 4. Ultimate Travel Experience Cards Interaction
-    const ultimateCards = document.querySelectorAll('.ultimate-card');
-    ultimateCards.forEach(card => {
-        card.addEventListener('click', function () {
-            const destName = this.querySelector('.ultimate-badge span')?.textContent?.trim() || 'Destination';
-            console.log(`Explore ${destName} package clicked.`);
-        });
-    });
-
-    // 5. Facility Section Pagination (1 / 2)
+    // 4. Facility Section Pagination (1 / 2)
     const facilityPrevBtn = document.getElementById('facilityPrevBtn');
     const facilityNextBtn = document.getElementById('facilityNextBtn');
     const facilityCurrentPage = document.getElementById('facilityCurrentPage');
@@ -263,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Adventure Activities Interactive Switcher
+    // 5. Adventure Activities Interactive Switcher
     const adventureCards = document.querySelectorAll('.adventure-card');
     const advBadge = document.getElementById('advBadge');
     const advTitle = document.getElementById('advTitle');
@@ -330,11 +361,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = adventureData[activityKey];
                 if (!data) return;
 
-                // Update active state on cards
                 adventureCards.forEach(c => c.classList.remove('active'));
                 this.classList.add('active');
 
-                // Smooth fade transition for details and photos
                 advBadge.style.opacity = '0';
                 advTitle.style.opacity = '0';
                 advDesc.style.opacity = '0';
@@ -373,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 7. Footer Left-Moving Photo Gallery Strip (Seamless Infinite Loop)
+    // 6. Footer Left-Moving Photo Gallery Strip (Seamless Infinite Loop)
     const footerTrack = document.getElementById('footerGalleryTrack');
     if (footerTrack) {
         const firstGroup = footerTrack.querySelector('.footer-gallery-group');
@@ -382,5 +411,87 @@ document.addEventListener('DOMContentLoaded', () => {
             cloneGroup.setAttribute('aria-hidden', 'true');
             footerTrack.appendChild(cloneGroup);
         }
+    }
+
+    // 7. Booking / Tour Inquiry Modal
+    const bookingModal = document.getElementById('bookingModal');
+    const bookingModalClose = document.getElementById('bookingModalClose');
+    const bookingModalBackdrop = document.getElementById('bookingModalBackdrop');
+    const bookingForm = document.getElementById('bookingForm');
+    const tourPackageInput = document.getElementById('tourPackage');
+
+    function openBookingModal(packageName = '') {
+        if (!bookingModal) return;
+        closeMobileNav();
+        if (tourPackageInput && packageName) {
+            tourPackageInput.value = packageName;
+        }
+        bookingModal.classList.add('open');
+        bookingModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+        if (!bookingModal) return;
+        bookingModal.classList.remove('open');
+        bookingModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-booking]').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pkg = trigger.getAttribute('data-package') || '';
+            openBookingModal(pkg);
+        });
+    });
+
+    // Open booking modal from tour cards, category pills, or ultimate cards
+    document.querySelectorAll('.tour-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.preventDefault();
+            const title = card.querySelector('.card-title')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+            openBookingModal(title);
+        });
+    });
+
+    document.querySelectorAll('.box .same, .box .same2, .box .same3').forEach(pill => {
+        pill.addEventListener('click', () => {
+            const title = pill.querySelector('.text-new')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+            openBookingModal(title);
+        });
+    });
+
+    document.querySelectorAll('.ultimate-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const dest = card.querySelector('.ultimate-badge span')?.textContent?.trim() || '';
+            openBookingModal(dest);
+        });
+    });
+
+    if (bookingModalClose) bookingModalClose.addEventListener('click', closeBookingModal);
+    if (bookingModalBackdrop) bookingModalBackdrop.addEventListener('click', closeBookingModal);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeBookingModal();
+            closeMobileNav();
+        }
+    });
+
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('travelerName')?.value.trim() || '';
+            const phone = document.getElementById('travelerPhone')?.value.trim() || '';
+            const pkg = tourPackageInput?.value.trim() || 'Custom India Tour';
+            const date = document.getElementById('travelDate')?.value.trim() || 'Flexible';
+            const count = document.getElementById('travelersCount')?.value.trim() || '2';
+
+            const message = `Hello Heritage Tours and Travels,%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0APackage/Destination: ${encodeURIComponent(pkg)}%0APreferred Date: ${encodeURIComponent(date)}%0ATravelers: ${encodeURIComponent(count)}`;
+            window.open(`https://wa.me/918017799093?text=${message}`, '_blank', 'noopener,noreferrer');
+            closeBookingModal();
+            bookingForm.reset();
+        });
     }
 });
