@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heritage Tours and Travels</title>
-    <link rel="shortcut icon" href="trv2.jpeg" type="image">
+    <link rel="shortcut icon" href="trv2.jpeg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
     <!-- FontAwesome Icons CDN (Icons ke liye) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -35,12 +38,12 @@
             <i class="fa-solid fa-bars"></i>
         </button>
         <nav id="mainNav">
-            <a href="#" class="active">HOME</a>
-            <a href="#">ABOUT</a>
-            <a href="#">SERVICES</a>
-            <a href="#">GALLERY</a>
-            <a href="#">CONTACT</a>
-            <button class="book-trip-btn">BOOK A TRIP</button>
+            <a href="#home" class="active">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#services">SERVICES</a>
+            <a href="#gallery">GALLERY</a>
+            <a href="#contact">CONTACT</a>
+            <button type="button" class="book-trip-btn" data-open-booking>BOOK A TRIP</button>
         </nav>
     </header>
 
@@ -52,21 +55,22 @@
     </div>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" id="home">
         <div class="hero-content">
             <div class="hero-badges">
                 <div class="badge-box">🛡️ ISO 9001:2015</div>
                 <div class="google-rating">
-                    <i class="fa-solid fa-star"></i> <img class="googl-logo" src="vector.jpg">4.9 &nbsp;&nbsp;★★★★★
+                    <i class="fa-solid fa-star"></i> <img class="googl-logo" src="vector.jpg" alt="Google Logo">4.9
+                    &nbsp;&nbsp;★★★★★
                     &nbsp;&nbsp;<span class="review-count">| 280+ Reviews</span>
                 </div>
             </div>
 
-            <h1 class="toy">Heritage Tours & Travel</h1>
+            <h1 class="toy">Heritage Tours &amp; Travels</h1>
             <p>Customized Journeys Across India</p>
 
 
-            <button class="main-book-btn">
+            <button type="button" class="main-book-btn" data-open-booking>
                 <i class="fa-solid fa-book-open"></i> Book Your Trip Now
             </button>
 
@@ -75,12 +79,13 @@
         <!-- Floating Side Buttons -->
         <div class="icon-container">
             <!-- Call Button -->
-            <a href="tel:746680806" class="icon-btn call-btn">
+            <a href="tel:+918777041516" class="icon-btn call-btn" aria-label="Call Heritage Tours and Travels">
                 <i class="fas fa-phone-alt"></i>
             </a>
 
             <!-- WhatsApp Button -->
-            <a href="https://wa.me/746680806" target="_blank" class="icon-btn whatsapp-btn">
+            <a href="https://wa.me/918017799093" target="_blank" rel="noopener noreferrer" class="icon-btn whatsapp-btn"
+                aria-label="Chat on WhatsApp">
                 <i class="fab fa-whatsapp"></i>
             </a>
         </div>
@@ -121,7 +126,7 @@
 
         </div>
     </div>
-    <section class="section2">
+    <section class="section2" id="about">
         <div class="box">
 
             <div class="same"><span class="text-new">School Excursion</span></div>
@@ -159,44 +164,38 @@
             <div class="same3"><span class="text-new">Senior Citizen</span></div>
 
 
-            <div class="same3"><span class="text-new">Honymoon Tours</span></div>
+            <div class="same3"><span class="text-new">Honeymoon Tours</span></div>
 
 
         </div>
 
-        <img class="tata" src="tata2.jpg">
-        <img class="map" src="map.jpg">
+        <img class="tata" src="tata2.jpg" alt="Heritage Tours Vehicle">
 
-        <p class="about">About Us</p>
-        <h1 class="about2">Discover the Legacy: <br>Heritage Tours and Travels<br> that Unveil History's <br>Secrets
-        </h1>
+        <div class="about-layout">
+            <div class="about-content">
+                <p class="about">About Us</p>
+                <h2 class="about2">Discover the Legacy: Heritage Tours and Travels that Unveil History's Secrets</h2>
 
-        <p class="at">At Heritage Tours and Travels, we invite you to embark on an<br> unforgettable journey through
-            time,
-            where every step is a testament<br> to the rich cultural heritage of our world. As a premier travel
-            <br>agency
-            specializing in Heritage Tours and Travels, we pride<br> ourselves on curating immersive experiences that
-            allow
-            you to <br>delve deep into the fascinating narratives of the past.
+                <p class="at">At Heritage Tours and Travels, we invite you to embark on an unforgettable journey through
+                    time, where every step is a testament to the rich cultural heritage of our world. As a premier
+                    travel agency specializing in Heritage Tours and Travels, we pride ourselves on curating immersive
+                    experiences that allow you to delve deep into the fascinating narratives of the past.</p>
 
-        </p>
+                <p class="at2">Our team of dedicated experts is passionate about heritage preservation and committed to
+                    crafting meticulously designed itineraries that showcase the most iconic historical landmarks,
+                    hidden gems, and authentic cultural encounters. Whether you're a history enthusiast, a curious
+                    traveler seeking to connect with the roots of civilization, or someone simply longing for a
+                    transformative adventure, we have the perfect journey waiting for you.</p>
 
-        <p class="at2">Our team of dedicated experts is passionate about heritage<br> preservation and committed to
-            crafting
-            meticulously designed <br>itineraries that showcase the most iconic historical landmarks,<br> hidden gems,
-            and
-            authentic cultural encounters. Whether you're a<br> history enthusiast, a curious traveler seeking to
-            connect
-            with the <br>roots of civilization, or someone simply longing for a transformative<br> adventure, we have
-            the
-            perfect journey waiting for you.
-
-        </p>
-
-        <div class="bt">More About</div>
+                <a href="#services" class="bt">More About</a>
+            </div>
+            <div class="about-visual">
+                <img class="map" src="map.jpg" alt="India Heritage Tour Map">
+            </div>
+        </div>
     </section>
 
-    <section class="services-section">
+    <section class="services-section" id="services">
         <!-- Top Left Airplane SVG Graphic -->
         <svg class="bg-plane" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- Cloud -->
@@ -297,9 +296,9 @@
         </div>
     </section>
 
-    <section class="services-section2">
+    <section class="services-section2" id="destinations">
         <p class="curtade">-- Curated Destinations --</p>
-        <h1 class="discover">Discover India's Timeless Wonders</h1>
+        <h2 class="discover">Discover India's Timeless Wonders</h2>
         <p class="luxury">A luxury showcase of historic marvels, sacred shrines, snow summits, and wild safaris.</p>
 
         <!-- Curated Destinations Slider Container -->
@@ -328,7 +327,8 @@
                             <div class="yatra-bottom">
                                 <span class="yatra-duration"><i class="fa-regular fa-clock"></i> 4 Days / 3
                                     Nights</span>
-                                <a href="#" class="yatra-btn">Explore</a>
+                                <a href="#booking" class="yatra-btn" data-open-booking
+                                    data-package="Nalanda Heritage">Explore</a>
                             </div>
                         </div>
                     </div>
@@ -349,7 +349,8 @@
                             <div class="yatra-bottom">
                                 <span class="yatra-duration"><i class="fa-regular fa-clock"></i> 3 Days / 2
                                     Nights</span>
-                                <a href="#" class="yatra-btn">Explore</a>
+                                <a href="#booking" class="yatra-btn" data-open-booking
+                                    data-package="Kashi & Ganga Aarti">Explore</a>
                             </div>
                         </div>
                     </div>
@@ -371,7 +372,8 @@
                             <div class="yatra-bottom">
                                 <span class="yatra-duration"><i class="fa-regular fa-clock"></i> 5 Days / 4
                                     Nights</span>
-                                <a href="#" class="yatra-btn">Explore</a>
+                                <a href="#booking" class="yatra-btn" data-open-booking
+                                    data-package="Jaipur Royal Forts">Explore</a>
                             </div>
                         </div>
                     </div>
@@ -392,7 +394,8 @@
                             <div class="yatra-bottom">
                                 <span class="yatra-duration"><i class="fa-regular fa-clock"></i> 5 Days / 4
                                     Nights</span>
-                                <a href="#" class="yatra-btn">Explore</a>
+                                <a href="#booking" class="yatra-btn" data-open-booking
+                                    data-package="Alleppey Backwaters">Explore</a>
                             </div>
                         </div>
                     </div>
@@ -413,7 +416,8 @@
                             <div class="yatra-bottom">
                                 <span class="yatra-duration"><i class="fa-regular fa-clock"></i> 7 Days / 6
                                     Nights</span>
-                                <a href="#" class="yatra-btn">Explore</a>
+                                <a href="#booking" class="yatra-btn" data-open-booking
+                                    data-package="Pangong & Leh Passes">Explore</a>
                             </div>
                         </div>
                     </div>
@@ -434,7 +438,8 @@
                             <div class="yatra-bottom">
                                 <span class="yatra-duration"><i class="fa-regular fa-clock"></i> 3 Days / 2
                                     Nights</span>
-                                <a href="#" class="yatra-btn">Explore</a>
+                                <a href="#booking" class="yatra-btn" data-open-booking
+                                    data-package="Taj Mahal & Agra Fort">Explore</a>
                             </div>
                         </div>
                     </div>
@@ -496,7 +501,8 @@
                 </div>
 
                 <!-- Right Side: View on Google Maps Button -->
-                <a href="#" class="maps-btn">
+                <a href="https://www.google.com/maps/search/?api=1&query=Heritage+Tours+and+Travels+Chandannagore+Hooghly"
+                    target="_blank" rel="noopener noreferrer" class="maps-btn">
                     <span class="map-g-icon">G</span>
                     <span class="btn-text">View on Google <br>Maps</span>
                     <span class="arrow">↗️</span>
@@ -609,7 +615,7 @@
                             <span class="check-circle">✓</span>
                             Verified Google Review
                         </span>
-                        <span class="ex-text">3 month ago</span>
+                        <span class="ex-text">3 months ago</span>
                     </div>
                 </article>
 
@@ -621,7 +627,7 @@
                     <div>
                         <div class="review-header">
                             <div class="reviewer-info">
-                                <div style="background-color :rgb(4, 4, 98);" class="avatar avatar-slate">PC</div>
+                                <div style="background-color :rgb(4, 4, 98);" class="avatar avatar-slate">DS</div>
                                 <div>
                                     <div class="reviewer-name">Debolina Sen & Family
                                     </div>
@@ -661,12 +667,13 @@
             </div>
 
             <div class="review-actions">
-                <div class="read">
+                <a href="https://www.google.com/maps/search/?api=1&query=Heritage+Tours+and+Travels+Chandannagore+Hooghly"
+                    target="_blank" rel="noopener noreferrer" class="read">
                     <span class="on">
-                        ★ Read All 280+ Reviews on Google Map
+                        ★ Read All 280+ Reviews on Google Maps
                     </span>
-                </div>
-                <div class="yo">Plane Your Journey With Us</div>
+                </a>
+                <button type="button" class="yo" data-open-booking>Plan Your Journey With Us</button>
             </div>
 
         </section>
@@ -676,7 +683,7 @@
 
     <section class="ultimate">
         <p class="valvo">-- Are you ready to travel? --</p>
-        <h1 class="volo">Ultimate Travel Experience </h1>
+        <h2 class="volo">Ultimate Travel Experience</h2>
 
         <div class="ultimate-cards-container">
             <!-- Card 1: Kashmir -->
@@ -849,12 +856,10 @@
                 <h2 class="facility-title" id="facilityTitle">Finest Safety Systems</h2>
 
                 <p class="facility-desc" id="facilityDesc">
-                    Finest Safety Systems employs state-of-the-art<br> technology and rigorous safety measures to
-                    safeguard<br>
-                    your experience at every step of your tour. From <br>meticulously maintained vehicles to highly
-                    trained
-                    staff,<br>
-                    they prioritize your well-being without compromising<br> on the quality of your adventure.
+                    Finest Safety Systems employs state-of-the-art technology and rigorous safety measures to
+                    safeguard your experience at every step of your tour. From meticulously maintained vehicles to
+                    highly trained staff, they prioritize your well-being without compromising on the quality of your
+                    adventure.
                 </p>
 
                 <!-- Feature Bullets (2 Columns) -->
@@ -1030,9 +1035,8 @@
                 </h2>
 
                 <p class="adventure-desc" id="advDesc">
-                    Experience freedom in flight, soaring gracefully over <br>landscapes, feeling the wind's embrace on
-                    an
-                    exhilarating <br>paragliding escapade. Adventure awaits above!
+                    Experience freedom in flight, soaring gracefully over landscapes, feeling the wind's embrace on
+                    an exhilarating paragliding escapade. Adventure awaits above!
                 </p>
 
                 <div class="adventure-bullets" id="advBullets">
@@ -1070,9 +1074,9 @@
     </section>
 
     <!-- Last Section: Left-Moving Photo Strip & Footer -->
-    <footer class="footer-section" id="footerSection">
+    <footer class="footer-section" id="contact">
         <!-- Continuous Left-Moving Gallery Strip -->
-        <div class="footer-gallery-wrapper">
+        <div class="footer-gallery-wrapper" id="gallery">
             <div class="footer-gallery-track" id="footerGalleryTrack">
                 <div class="footer-gallery-group">
                     <div class="footer-gallery-item">
@@ -1128,10 +1132,10 @@
                 <div class="footer-links-col">
                     <h4 class="footer-heading">Quick Link</h4>
                     <ul class="footer-links">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Service</a></li>
-                        <li><a href="#">Contact</a></li>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Service</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
 
@@ -1161,11 +1165,59 @@
                 <!-- CTA Column -->
                 <div class="footer-cta-col">
                     <h4 class="footer-cta-title">Want to Take<br>Tour Packages?</h4>
-                    <button type="button" class="footer-book-btn">Book A Tour</button>
+                    <button type="button" class="footer-book-btn" data-open-booking>Book A Tour</button>
                 </div>
             </div>
         </div>
     </footer>
+
+    <!-- Booking / Tour Inquiry Modal -->
+    <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-labelledby="bookingModalTitle">
+        <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
+        <div class="booking-modal-dialog">
+            <button type="button" class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="booking-modal-tag">Heritage Tours &amp; Travels</span>
+            <h2 id="bookingModalTitle">Plan Your Custom Journey</h2>
+            <p class="booking-modal-subtitle">Share your travel preference and connect directly with our travel desk.
+            </p>
+            <form id="bookingForm" class="booking-form">
+                <div class="booking-field">
+                    <label for="travelerName">Your Name</label>
+                    <input type="text" id="travelerName" name="travelerName" placeholder="Enter your full name"
+                        required>
+                </div>
+                <div class="booking-field">
+                    <label for="travelerPhone">Phone / WhatsApp Number</label>
+                    <input type="tel" id="travelerPhone" name="travelerPhone" placeholder="e.g. 9876543210" required>
+                </div>
+                <div class="booking-field">
+                    <label for="tourPackage">Destination / Tour Type</label>
+                    <input type="text" id="tourPackage" name="tourPackage"
+                        placeholder="e.g. Kashmir, Rajasthan, Religious Tour" required>
+                </div>
+                <div class="booking-field-row">
+                    <div class="booking-field">
+                        <label for="travelDate">Preferred Month / Date</label>
+                        <input type="text" id="travelDate" name="travelDate" placeholder="e.g. November 2026">
+                    </div>
+                    <div class="booking-field">
+                        <label for="travelersCount">Travelers</label>
+                        <input type="number" id="travelersCount" name="travelersCount" min="1" value="2">
+                    </div>
+                </div>
+                <div class="booking-actions">
+                    <button type="submit" class="booking-submit-btn">
+                        <i class="fab fa-whatsapp"></i> Send Inquiry on WhatsApp
+                    </button>
+                    <a href="tel:+918777041516" class="booking-call-link">
+                        <i class="fa-solid fa-phone"></i> Call 8777041516
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
 
 </body>
 
